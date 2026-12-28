@@ -1,0 +1,40 @@
+Crisp ElemPort — License
+Copyright (c) 2026 CS Crisp Studio. All rights reserved.
+
+The Free tier — the core converter, single-section conversion (one top-level
+container, up to 15 elements), desktop styles only, the converter report, the
+offline demo and the convert_html_snippet MCP tool — may be used, modified and
+distributed for personal and commercial projects free of charge.
+
+The Pro tier — full multi-section page conversion (unlimited elements),
+responsive tablet/mobile breakpoint mapping, batch directory conversion,
+Elementor JSON validation, the full Tailwind mapping catalogue, and the four
+Pro MCP tools convert_html_to_elementor, convert_batch_files,
+validate_elementor_json and list_supported_tailwind_mappings — requires a Pro
+license (one-time purchase, US$29):
+
+1. Grant. A Pro license grants you a non-exclusive, non-transferable, lifetime
+   license to use Crisp ElemPort Pro in unlimited personal and commercial
+   projects, including client work. One license key covers up to five (5)
+   devices; activations can be released at any time in the Polar customer
+   portal or with the deactivate command.
+
+2. Restrictions. You may not sell, resell, sublicense, redistribute or publish
+   this package, the Pro CLI or MCP bundle, or its source code as a converter,
+   template, starter kit or similar product, whether paid or free. You may not
+   share license keys.
+
+3. Ownership. CS Crisp Studio retains all copyright and intellectual property
+   rights in the software. No trademark rights are granted.
+
+4. Warranty. The software is provided "as is", without warranty of any kind,
+   express or implied, including but not limited to the warranties of
+   merchantability, fitness for a particular purpose and non-infringement.
+   Elementor is a trademark of Elementor Ltd.; this product is not affiliated
+   with or endorsed by Elementor Ltd.
+
+5. Refunds. Requests within 14 days of purchase are handled at the support
+   address below.
+
+Support: a27685608@gmail.com
+Store: https://crisp-studio-hub.pages.dev/

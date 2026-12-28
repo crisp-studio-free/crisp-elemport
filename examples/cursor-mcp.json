@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "crisp-elemport": {
+      "command": "node",
+      "args": ["/absolute/path/to/crisp-elemport/mcp/server.mjs"]
+    }
+  }
+}
