@@ -1,0 +1,9 @@
+# Crisp ElemPort — Codex CLI MCP config snippet (Free edition, v1.0.1)
+# Append this table to ~/.codex/config.toml (or to .codex/config.toml inside a trusted project),
+# or let Codex write it:
+#   codex mcp add crisp-elemport -- node /absolute/path/to/crisp-elemport/mcp/server.mjs
+# Check with: codex mcp list
+
+[mcp_servers.crisp-elemport]
+command = "node"
+args = ["/absolute/path/to/crisp-elemport/mcp/server.mjs"]

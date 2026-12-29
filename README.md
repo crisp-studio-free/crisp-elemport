@@ -2,9 +2,11 @@
 
 **HTML / Tailwind CSS → Elementor Flexbox Container JSON (version 0.4) — zero-dependency CLI + one-tool local stdio MCP server.**
 
-This repository is the public **Free edition** of Crisp ElemPort v1.0.0. It turns one hand-coded Tailwind section into an Elementor template JSON you can import with **Elementor → Templates → Saved Templates → Import Templates** and keep editing — real flex containers, headings, text editors, buttons, images, dividers, spacers and icon lists — plus a conversion report that lists every class that was not mapped so nothing is dropped silently. No SaaS, no telemetry, no API keys, no network calls.
+This repository is the public **Free edition** of Crisp ElemPort v1.0.1. It turns one hand-coded Tailwind section into an Elementor template JSON you can import with **Elementor → Templates → Saved Templates → Import Templates** and keep editing — real flex containers, headings, text editors, buttons, images, dividers, spacers and icon lists — plus a conversion report that lists every class that was not mapped so nothing is dropped silently. No SaaS, no telemetry, no API keys, no network calls.
 
-Version **1.0.0** · Node **18+** · **zero runtime dependencies** · CS Crisp Studio
+Version **1.0.1** · Node **18+** · **zero runtime dependencies** · CS Crisp Studio
+
+- **Install & Elementor import guide:** [`docs/INSTALL.md`](docs/INSTALL.md) — CLI usage (`node`, `npx`, `npm link`), local stdio MCP setup (Claude Desktop, Cursor, Codex CLI, Claude Code) and the WordPress + Elementor import walkthrough (with its honest testing status)
 
 [![Crisp ElemPort — HTML / Tailwind to Elementor JSON](assets/card.png)](https://crisp-studio-hub.pages.dev/crisp-elemport/demo/)
 
@@ -24,12 +26,14 @@ Version **1.0.0** · Node **18+** · **zero runtime dependencies** · CS Crisp S
 | `bin/crisp-elemport-free.mjs` | Free CLI — `convert <file.html \| ->` (one section, up to 15 elements, desktop styles) |
 | `mcp/server.mjs` | Local stdio MCP server (MCP `2025-06-18`, zero dependencies) with **one** tool: `convert_html_snippet` |
 | `src/converter.mjs` · `src/palette.mjs` | Free-only converter engine (desktop styles only, 1 top-level section, 15 elements, hover/focus button colors) + Tailwind v3 default palette and scales. It contains no Pro code paths — there is no plan flag to flip. |
-| `samples/` | 4 realistic Tailwind samples — 2 that fit the Free limit (`03`, `04`) and 2 multi-section Pro pages (`01`, `02`) |
-| `examples/` | MCP client config snippets for Claude Desktop, Cursor and Claude Code |
+| `samples/` | 6 realistic Tailwind samples — 3 that fit the Free limit (`03`, `04`, `06`) and 3 Pro pages (`01`, `02`, `05`) |
+| `samples/elementor-json/` | Pre-generated, validated Elementor JSON for the Free-eligible `06-faq-accordion` sample |
+| `docs/INSTALL.md` | Install, MCP client setup and WordPress + Elementor import guide |
+| `examples/` | MCP client config snippets for Claude Desktop, Cursor, Codex CLI and Claude Code |
 | `assets/` | Card (1280×720) and offline demo screenshot (1440×900) |
 | `LICENSE` · `CHANGELOG.md` · `server.json` | License terms, release notes and the Official MCP Registry metadata |
 
-**Not in this repository:** the Pro CLI (`bin/crisp-elemport.mjs`, `cli/`), license activation (`src/license.mjs`), the Elementor JSON validator (`src/validate.mjs`), the 4-tool Pro MCP server, batch folder conversion, the full mapping catalogue command, the offline demo HTML and the release ZIP (`crisp-elemport-1.0.0.zip`, 34 files, 165,851 bytes) are not published here. They ship in the Pro package that Polar delivers after checkout.
+**Not in this repository:** the Pro CLI (`bin/crisp-elemport.mjs`, `cli/`), license activation (`src/license.mjs`), the Elementor JSON validator (`src/validate.mjs`), the 4-tool Pro MCP server, batch folder conversion, the full mapping catalogue command, the offline demo HTML and the release ZIP (`crisp-elemport-1.0.1.zip`, 44 files) are not published here. They ship in the Pro package that Polar delivers after checkout.
 
 ## Quick start
 
@@ -39,13 +43,16 @@ cd crisp-elemport
 
 # Convert a single section (Free: one top-level section, max 15 elements, desktop styles)
 node bin/crisp-elemport-free.mjs convert samples/03-product-feature.html --out feature.elementor.json
+node bin/crisp-elemport-free.mjs convert samples/06-faq-accordion.html --out faq.elementor.json
 
 # Print the Elementor JSON to stdout, or read HTML from stdin
 node bin/crisp-elemport-free.mjs convert samples/04-contact-cta-card.html --json
 cat my-section.html | node bin/crisp-elemport-free.mjs convert - --out my-section.elementor.json
+
+# Or run it by name on the local package folder (no global install): npx --yes . convert samples/06-faq-accordion.html --out faq.elementor.json
 ```
 
-Then in WordPress: **Elementor → Templates → Saved Templates → Import Templates** → pick the `.elementor.json` file. Flexbox Containers must be enabled (**Elementor → Settings → Features → Flexbox Container**).
+Then in WordPress: **Templates → Saved Templates → Import Templates** → pick the `.elementor.json` file. Flexbox Containers must be enabled (**Elementor → Settings → Features → Container**). The step-by-step walkthrough, after-import checklist and troubleshooting table are in [`docs/INSTALL.md`](docs/INSTALL.md) §4.
 
 CLI reference:
 
@@ -119,7 +126,7 @@ Every conversion produces a report (printed by the CLI, and returned by the MCP 
 ```json
 {
   "tool": "Crisp ElemPort",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "tier": "free",
   "title": "Product Feature",
   "type": "page",
@@ -155,7 +162,7 @@ node mcp/server.mjs --help     # tool list and options
 
 - **Tool:** `convert_html_snippet { html, title?, type? }` → `{ tier: "free", elementorJson, report }` — single section, up to 15 elements, desktop styles; larger HTML returns a clear Free-limit message pointing at Pro.
 
-Client config (`examples/` has ready-made files):
+Client config (`examples/` has ready-made files for Claude Desktop, Cursor, Codex CLI and Claude Code; per-client steps are in [`docs/INSTALL.md`](docs/INSTALL.md) §3):
 
 ```json
 {
@@ -166,6 +173,13 @@ Client config (`examples/` has ready-made files):
     }
   }
 }
+```
+
+```toml
+# ~/.codex/config.toml  (Codex CLI)
+[mcp_servers.crisp-elemport]
+command = "node"
+args = ["/absolute/path/to/crisp-elemport/mcp/server.mjs"]
 ```
 
 ```bash
@@ -195,15 +209,20 @@ Buy Pro (US$29 one-time, lifetime, up to 5 devices; self-serve deactivation): ht
 | File | Sections | Elements | Free? | Shows |
 |---|---|---|---|---|
 | `samples/01-saas-hero-pricing.html` | 2 | 40 | — (Pro) | dark hero, grid → two-column, pricing cards, responsive typography, flagged `absolute` badge |
-| `samples/02-agency-services-grid.html` | 3 | 44 | — (Pro) | header with `hidden md:flex` nav, service cards, CTA band |
+| `samples/02-agency-services-grid.html` | 3 | 41 | — (Pro) | header with `hidden md:flex` nav, service cards, CTA band |
 | `samples/03-product-feature.html` | 1 | 10 | ✅ | split feature section, icon list, button hover, image placeholder |
 | `samples/04-contact-cta-card.html` | 1 | 9 | ✅ | dark CTA card (radius, border, shadow), solid + outlined buttons |
+| `samples/05-pricing-table.html` | 1 | 30 | — (Pro) | 3-plan pricing table, `md:flex-row` columns, highlighted plan, divider + feature lists |
+| `samples/06-faq-accordion.html` | 1 | 15 | ✅ | FAQ list built with `<details>/<summary>` (imports as a static container) |
+
+The Free-eligible `06-faq-accordion` reference output ships in `samples/elementor-json/` (`06-faq-accordion.elementor.json` + report, title `FAQ Accordion`, seed `20261229`).
 
 Image `src` values like `{{feature-dashboard.png}}` are placeholders — swap in real media URLs before import or replace the image in Elementor.
 
 ## Known limitations (read before importing)
 
-- **Not tested against a live WordPress + Elementor install yet.** The JSON follows Elementor's documented 0.4 structure (container `elType`, widget types, responsive key suffixes) and passes the validator in the Pro build, but import fidelity on your Elementor version (4.x) may still need small adjustments. Feedback from a real import is welcome.
+- **Not tested against a live WordPress + Elementor install yet.** The JSON follows Elementor's documented 0.4 structure (container `elType`, widget types, responsive key suffixes) and passes the bundled validator; the import steps in `docs/INSTALL.md` follow Elementor's documented UI, but a real import is still pending a community/staging check — import fidelity on your Elementor version (4.x) may need small adjustments. Feedback from a real import is welcome.
+- `<details>`/`<summary>` (FAQ accordions) become a static container with a question and an answer widget — open/close behaviour is not exported and is listed in the report notes; rebuild with Elementor's Accordion widget for click-to-open.
 - CSS grid (`grid`, `grid-cols-*`) becomes a flex row + wrap — set child widths in Elementor if the column ratio matters.
 - `max-w-*` on inner containers becomes a fixed `width` in px; on text/heading widgets it is not exported (noted in the report).
 - `sm:` → `_mobile` is an approximation (Tailwind 640px vs Elementor's 767px mobile breakpoint) — Pro only.
@@ -212,12 +231,14 @@ Image `src` values like `{{feature-dashboard.png}}` are placeholders — swap in
 - Font families (`font-sans/serif/mono`) map to Elementor's font family field; the font must exist in Elementor → Site Settings → Fonts.
 - Hidden elements (`hidden`) are skipped as `display:none`.
 
-## Verified on the 1.0.0 build
+## Verified on the 1.0.1 build
 
-- `node --test test/` — **65/65** pass (converter 20, validator 10, license 13, CLI 12, MCP 10) in the full release; `node verify.mjs` — **34/34** from the working tree and again from the unzipped release ZIP with no `node_modules`.
-- Playwright on the offline demo: **36/36** checks, 0 console errors, **0 external requests**.
-- **Free edition hardening (2026-12-29):** every Pro code path (responsive mapping, `_tablet`/`_mobile` keys, visibility classes, the plan flag and the full mapping catalogue) was removed from `src/converter.mjs`; the Free converter now only enforces the Free limits and returns `tier: "free"`, `responsive.mode: "desktop-only"`. Re-verified after the change: `node verify.mjs` **37/37** (includes a Pro-identifier leak scan over `free/` and a probe that `options.pro: true` cannot unlock anything), the offline demo rebuilt from the same Free converter **23/23** Playwright checks (0 console errors, 0 external requests), and Free conversions of `samples/03` and `samples/04` are byte-identical to 1.0.0.
-- Release ZIP: **165,851 bytes, 34 files**. Card 1280×720, demo screenshot 1440×900.
+- Full release: `node --test test/` — **67/67** pass (converter 22, validator 10, license 13, CLI 12, MCP 10); `node verify.mjs` — **54/54** from the working tree and again from the unzipped `crisp-elemport-1.0.1.zip` archive with no `node_modules`.
+- The Free edition files in this repository are covered by those checks: Free conversions of `samples/03`, `samples/04` and `samples/06`, exit 4 on `samples/01` and `samples/05`, `convertHtml(…, { pro: true })` on this converter still returns `tier: "free"` and desktop-only output (no `_tablet`/`_mobile` keys, Free limits enforced), and a Pro-identifier leak scan over `src/converter.mjs`, `src/palette.mjs`, `bin/crisp-elemport-free.mjs` and `mcp/server.mjs` finds **0 hits**.
+- **Free edition hardening (2026-12-29):** every Pro code path (responsive mapping, `_tablet`/`_mobile` keys, visibility classes, the plan flag and the full mapping catalogue) was removed from `src/converter.mjs` in 1.0.0; the Free converter only enforces the Free limits and returns `tier: "free"`, `responsive.mode: "desktop-only"`. Free conversions (elementor JSON) of `samples/03` and `samples/04` are byte-identical to 1.0.0; the conversion report differs only in its `version` field.
+- `samples/elementor-json/06-faq-accordion.elementor.json` — validated in the full release (`validate` → VALID, 0 errors, 0 warnings) and deep-equal to a fresh conversion of `samples/06-faq-accordion.html` (title `FAQ Accordion`, seed `20261229`).
+- Playwright on the rebuilt offline demo (Free-only converter, six sample presets): **29/29** checks, 0 console errors, **0 external requests**.
+- Release ZIP: **44 files** (`crisp-elemport-1.0.1.zip`). Card 1280×720, demo screenshot 1440×900.
 - Polar checkout page shows a **US$29 one-time** total.
 
 **What is not verified yet:** there have been **0 paid sales** at the time of this release and no reviews. A real purchase → license key → activation round trip has not been tested end to end, and no JSON produced by this tool has been imported into a live WordPress + Elementor site yet. Built with AI assistance.

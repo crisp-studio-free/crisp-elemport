@@ -1,5 +1,17 @@
 # Changelog — Crisp ElemPort (Free edition)
 
+## 1.0.1 — 2026-12-29
+
+Documentation and sample upgrade. No breaking changes — the converter API, CLI flags, MCP tool and Elementor 0.4 JSON structure are unchanged.
+
+- **New `docs/INSTALL.md`** — install and WordPress + Elementor import guide: CLI usage (`node`, `npx` on the local package folder, `npm link`), local stdio MCP setup for Claude Desktop / Cursor / Codex CLI / Claude Code, and the Elementor Flexbox Container import walkthrough with an honest note that a live WordPress + Elementor import is still pending a community/staging check
+- **New Free-eligible sample** `samples/06-faq-accordion.html` — 4-question FAQ built with `<details>/<summary>` (1 section, exactly 15 elements → converts in Free; desktop-only)
+- **New Pro samples** `samples/05-pricing-table.html` (1 section, 30 elements, responsive `md:` columns → needs Pro)
+- **Pre-generated, validated Free output** `samples/elementor-json/06-faq-accordion.elementor.json` + its conversion report (title `FAQ Accordion`, seed `20261229`)
+- **Converter report note for `<details>`/`<summary>`** — the elements become a container and text widgets; open/close behaviour is not exported (rebuild with Elementor's Accordion widget for a real accordion)
+- **New MCP config example** `examples/codex-config.toml` (`[mcp_servers.crisp-elemport]` for `~/.codex/config.toml`); Claude Code script message unchanged
+- README: links to `docs/INSTALL.md`, six-sample table, honest limitations (live import pending, `<details>/<summary>` static), 1.0.1 verification record
+
 ## 1.0.0 — 2026-12-28
 
 First public release of the Free edition.

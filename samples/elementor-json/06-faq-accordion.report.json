@@ -1,0 +1,38 @@
+{
+  "tool": "Crisp ElemPort",
+  "version": "1.0.1",
+  "tier": "free",
+  "title": "FAQ Accordion",
+  "type": "page",
+  "sourceBytes": 1980,
+  "summary": {
+    "topContainers": 1,
+    "containers": 6,
+    "widgets": 9,
+    "elements": 15,
+    "maxDepth": 3,
+    "widgetTypes": {
+      "heading": 1,
+      "text-editor": 8
+    }
+  },
+  "responsive": {
+    "mode": "desktop-only",
+    "tabletKeys": 0,
+    "mobileKeys": 0,
+    "note": "Free exports desktop styles only. Responsive prefixes (sm:, md:, lg:, xl:, 2xl:) and breakpoint keys (_tablet/_mobile) are Pro features."
+  },
+  "unsupportedClasses": [],
+  "warnings": [],
+  "notes": [
+    "Responsive prefixes (sm:, md:, lg:, xl:, 2xl:) are a Pro feature — desktop styles exported in Free",
+    "<details>/<summary> become a container and text widgets — open/close behaviour is not exported; rebuild it with the Elementor Accordion widget if you need a real accordion",
+    "max-w-* on an inner container is applied as a fixed width (px) — Elementor containers have no max-width control",
+    "Text Editor widgets inherit paragraph margins from your WordPress theme (Tailwind resets them to 0) — check spacing after import in Elementor → Site Settings → Typography."
+  ],
+  "limits": {
+    "maxElements": 15,
+    "maxTopContainers": 1,
+    "responsive": false
+  }
+}

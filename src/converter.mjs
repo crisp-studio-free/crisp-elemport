@@ -27,7 +27,7 @@ import {
   RESPONSIVE_VARIANTS,
 } from './palette.mjs';
 
-export const VERSION = '1.0.0';
+export const VERSION = '1.0.1';
 export const FREE_LIMITS = Object.freeze({ maxElements: 15, maxTopContainers: 1, responsive: false });
 export const ALLOWED_TEMPLATE_TYPES = ['page', 'section', 'post', 'header', 'footer', 'popup', 'error-404', 'archive', 'single', 'loop-item', 'product'];
 
@@ -1809,6 +1809,9 @@ function convertElement(node, ctx, depth, isRoot, stats) {
   }
   if (tag === 'form') {
     ctx.note('<form> becomes a container — form submission must be rebuilt with a form plugin');
+  }
+  if (tag === 'details' || tag === 'summary') {
+    ctx.note('<details>/<summary> become a container and text widgets — open/close behaviour is not exported; rebuild it with the Elementor Accordion widget if you need a real accordion');
   }
 
   // ── container or text block ──

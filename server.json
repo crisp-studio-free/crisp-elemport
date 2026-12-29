@@ -3,7 +3,7 @@
   "name": "io.github.crisp-studio-free/crisp-elemport",
   "title": "Crisp ElemPort",
   "description": "HTML/Tailwind to Elementor Flexbox Container JSON converter: CLI + local MCP server. Pro $29.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "repository": {
     "url": "https://github.com/crisp-studio-free/crisp-elemport",
     "source": "github",

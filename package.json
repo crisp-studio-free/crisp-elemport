@@ -1,6 +1,6 @@
 {
   "name": "crisp-elemport-free",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Crisp ElemPort — Free edition: HTML / Tailwind CSS to Elementor Flexbox Container JSON (zero-dependency CLI + one-tool local stdio MCP server)",
   "type": "module",
   "bin": {
