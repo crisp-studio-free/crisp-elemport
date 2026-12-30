@@ -1,5 +1,7 @@
 # Crisp ElemPort — Free edition
 
+[![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/crisp-studio-free/crisp-elemport)
+
 **HTML / Tailwind CSS → Elementor Flexbox Container JSON (version 0.4) — zero-dependency CLI + one-tool local stdio MCP server.**
 
 This repository is the public **Free edition** of Crisp ElemPort v1.0.1. It turns one hand-coded Tailwind section into an Elementor template JSON you can import with **Elementor → Templates → Saved Templates → Import Templates** and keep editing — real flex containers, headings, text editors, buttons, images, dividers, spacers and icon lists — plus a conversion report that lists every class that was not mapped so nothing is dropped silently. No SaaS, no telemetry, no API keys, no network calls.
@@ -8,13 +10,14 @@ Version **1.0.1** · Node **18+** · **zero runtime dependencies** · CS Crisp S
 
 - **Install & Elementor import guide:** [`docs/INSTALL.md`](docs/INSTALL.md) — CLI usage (`node`, `npx`, `npm link`), local stdio MCP setup (Claude Desktop, Cursor, Codex CLI, Claude Code) and the WordPress + Elementor import walkthrough (with its honest testing status)
 
-[![Crisp ElemPort — HTML / Tailwind to Elementor JSON](assets/card.png)](https://crisp-studio-hub.pages.dev/crisp-elemport/demo/)
+[![Crisp ElemPort — HTML / Tailwind to Elementor JSON](assets/card.png)](https://crisp-studio-hub.pages.dev/crisp-elemport/demo/?utm_source=github&utm_medium=readme_mcp&utm_campaign=crisp-elemport)
 
-- **Live demo (offline, no install):** https://crisp-studio-hub.pages.dev/crisp-elemport/demo/
-- **Product page:** https://crisp-studio-hub.pages.dev/p/crisp-elemport/
-- **Pro — US$29 one-time, lifetime, up to 5 devices:** https://buy.polar.sh/polar_cl_8zcanRqfeK7r77DN9JXJ70tSic9veQGw2yEZI1BMoXQ
-- **Store:** https://crisp-studio-hub.pages.dev/
+- **Live demo (offline, no install):** [crisp-studio-hub.pages.dev/crisp-elemport/demo/](https://crisp-studio-hub.pages.dev/crisp-elemport/demo/?utm_source=github&utm_medium=readme_mcp&utm_campaign=crisp-elemport)
+- **Product page:** [crisp-studio-hub.pages.dev/p/crisp-elemport/](https://crisp-studio-hub.pages.dev/p/crisp-elemport/?utm_source=github&utm_medium=readme_mcp&utm_campaign=crisp-elemport)
+- **Pro — US$29 one-time, lifetime, up to 5 devices:** [buy on Polar](https://buy.polar.sh/polar_cl_8zcanRqfeK7r77DN9JXJ70tSic9veQGw2yEZI1BMoXQ?utm_source=github&utm_medium=readme_mcp&utm_campaign=crisp-elemport)
+- **Store:** https://crisp-studio-hub.pages.dev/?utm_source=github&utm_medium=readme_mcp&utm_campaign=crisp-elemport
 - **Official MCP Registry:** `io.github.crisp-studio-free/crisp-elemport` (metadata listing — this repo is the Free MCP server, one tool)
+- **Listed on mcpservers.org:** https://mcpservers.org/servers/crisp-studio-free/crisp-elemport
 - **Support:** a27685608@gmail.com
 
 ![Crisp ElemPort offline demo — HTML/Tailwind editor, Elementor preview, Elementor JSON and conversion report](assets/demo.png)
@@ -202,7 +205,7 @@ bash examples/claude-code-mcp-add.sh
 | MCP server | 1 tool: `convert_html_snippet` | 4 tools: `convert_html_to_elementor`, `convert_batch_files`, `validate_elementor_json`, `list_supported_tailwind_mappings` |
 | Offline demo | ✅ | ✅ |
 
-Buy Pro (US$29 one-time, lifetime, up to 5 devices; self-serve deactivation): https://buy.polar.sh/polar_cl_8zcanRqfeK7r77DN9JXJ70tSic9veQGw2yEZI1BMoXQ
+Buy Pro (US$29 one-time, lifetime, up to 5 devices; self-serve deactivation): [buy on Polar](https://buy.polar.sh/polar_cl_8zcanRqfeK7r77DN9JXJ70tSic9veQGw2yEZI1BMoXQ?utm_source=github&utm_medium=readme_mcp&utm_campaign=crisp-elemport)
 
 ## Samples
 
@@ -249,4 +252,4 @@ See [LICENSE](LICENSE). The Free tier (this repository) may be used, modified an
 
 ---
 
-© 2026 CS Crisp Studio · https://crisp-studio-hub.pages.dev/ · a27685608@gmail.com · Elementor is a trademark of Elementor Ltd.; this project is not affiliated with or endorsed by Elementor Ltd.
+© 2026 CS Crisp Studio · https://crisp-studio-hub.pages.dev/?utm_source=github&utm_medium=readme_mcp&utm_campaign=crisp-elemport · a27685608@gmail.com · Elementor is a trademark of Elementor Ltd.; this project is not affiliated with or endorsed by Elementor Ltd.
